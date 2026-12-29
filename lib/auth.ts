@@ -1,0 +1,2 @@
+import { createClient } from "@/lib/supabase/server";
+export async function requireHousehold(householdId:string){const supabase=await createClient();const{data:{user}}=await supabase.auth.getUser();if(!user)throw new Error("Unauthorized");const{data}=await supabase.from("household_members").select("id").eq("household_id",householdId).eq("user_id",user.id).maybeSingle();if(!data)throw new Error("Forbidden");return{supabase,user};}

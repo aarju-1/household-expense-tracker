@@ -1,0 +1,1 @@
+export default function Reports(){return <div className="space-y-5"><h1 className="text-2xl font-bold">Reports</h1><div className="card"><p>Export a CSV of all household expenses.</p><a className="btn-primary mt-4 inline-flex" href="/api/export">Download CSV</a></div></div>}

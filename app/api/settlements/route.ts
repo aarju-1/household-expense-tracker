@@ -1,0 +1,6 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+import { settlementSchema } from "@/lib/validation";
+import { requireHousehold } from "@/lib/auth";
+export async function GET(){const supabase=await createClient();const{data:{user}}=await supabase.auth.getUser();if(!user)return NextResponse.json({error:"Unauthorized"},{status:401});const{data:m}=await supabase.from("household_members").select("household_id").eq("user_id",user.id).limit(1).maybeSingle();if(!m)return NextResponse.json([]);const{data}=await supabase.from("settlements").select("*").eq("household_id",m.household_id).order("settled_at",{ascending:false});return NextResponse.json(data||[]);}
+export async function POST(request:Request){try{const b=settlementSchema.parse(await request.json());await requireHousehold(b.household_id);const supabase=await createClient();if(b.from_member_id===b.to_member_id)throw new Error("From and to members must differ");const{data,error}=await supabase.from("settlements").insert({...b,settled_at:b.settled_at??new Date().toISOString()}).select().single();if(error)throw error;return NextResponse.json(data,{status:201});}catch(e:any){return NextResponse.json({error:e.message||"Invalid request"},{status:400});}}
