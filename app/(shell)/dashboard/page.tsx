@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import {BarChart,Bar,XAxis,YAxis,Tooltip,ResponsiveContainer,PieChart,Pie,Cell} from "recharts";
 type Transaction={id:string;type:"expense"|"income";amount_cents:number;transaction_date:string;category:string;person:string;notes:string|null};
 type Dashboard={income:number;expenses:number;balance:number;personIncome:Record<string,number>;monthly:{month:string;income:number;expenses:number;balance:number}[];categories:{name:string;amount:number}[];recent:Transaction[]};
-const expenseCategories=["Groceries","Rent","Utilities","Transport","Dining","Shopping","Health","Other"];
+const expenseCategories=["Groceries","Rent","Utilities","Transport","Dining","Shopping","Health","Sent Home","Other"];
 const incomeCategories=["Salary","Freelance","Gift","Other"];
 const colors=["#2563eb","#10b981","#f59e0b","#ef4444","#8b5cf6","#06b6d4","#ec4899","#64748b"];
 const money=(n:number)=>`$${(n/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
@@ -27,7 +27,7 @@ export default function Dashboard(){
   <form onSubmit={submit} className="card space-y-4">
    <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1 dark:bg-slate-800"><button type="button" onClick={()=>changeType("expense")} className={`rounded-lg py-2 text-sm font-semibold ${type==="expense"?"bg-white shadow dark:bg-slate-700":"text-slate-500"}`}>Expense</button><button type="button" onClick={()=>changeType("income")} className={`rounded-lg py-2 text-sm font-semibold ${type==="income"?"bg-white shadow dark:bg-slate-700":"text-slate-500"}`}>Income</button></div>
    <div className="grid gap-3 sm:grid-cols-2"><div><label className="label">Amount</label><input className="input" name="amount" type="number" step=".01" min=".01" required placeholder="0.00"/></div><div><label className="label">Date</label><input className="input" name="date" type="date" defaultValue={new Date().toISOString().slice(0,10)} required/></div></div>
-   <div className="grid gap-3 sm:grid-cols-2"><div><label className="label">Person / shared</label><select className="input" value={person} onChange={e=>setPerson(e.target.value)}><option>Aarju</option><option>Shashank</option><option>Common</option></select></div><div><label className="label">Category</label><select className="input" name="category" value={category} onChange={e=>setCategory(e.target.value)}>{(type==="expense"?expenseCategories:incomeCategories).map(x=><option key={x}>{x}</option>)}</select></div></div>
+   <div className="grid gap-3 sm:grid-cols-2"><div><label className="label">Person / shared</label><select className="input" value={person} onChange={e=>setPerson(e.target.value)}><option>Aarju</option><option>Shashank</option><option>Common</option></select></div><div><label className="label">Category / tag</label><select className="input" name="category" value={category} onChange={e=>setCategory(e.target.value)}>{(type==="expense"?expenseCategories:incomeCategories).map(x=><option key={x}>{x}</option>)}</select></div></div>
    <div><label className="label">Notes <span className="text-slate-400">(optional)</span></label><input className="input" name="notes" placeholder="e.g. biweekly salary or groceries"/></div>
    <button disabled={loading} className="btn-primary w-full">{loading?"Saving...":`Add ${type}`}</button>
   </form>
