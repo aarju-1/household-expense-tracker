@@ -9,8 +9,8 @@ export async function GET(){
  const rows=data||[];
  const income=rows.filter(x=>x.type==="income").reduce((a,x)=>a+x.amount_cents,0);
  const expenses=rows.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount_cents,0);
- const personIncome:Record<string,number>={"Person 1":0,"Person 2":0};
- rows.filter(x=>x.type==="income").forEach(x=>{personIncome[x.person||"Person 1"]=(personIncome[x.person||"Person 1"]||0)+x.amount_cents});
+ const personIncome:Record<string,number>={Aarju:0,Shashank:0,Common:0};
+ rows.filter(x=>x.type==="income").forEach(x=>{const person=x.person==="Aarju"||x.person==="Shashank"||x.person==="Common"?x.person:"Aarju";personIncome[person]=(personIncome[person]||0)+x.amount_cents});
  const monthlyMap=new Map<string,{income:number;expenses:number}>();
  for(let i=11;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const k=d.toISOString().slice(0,7);monthlyMap.set(k,{income:0,expenses:0});}
  rows.forEach(x=>{const k=x.transaction_date.slice(0,7);const current=monthlyMap.get(k)||{income:0,expenses:0};current[x.type==="income"?"income":"expenses"]+=x.amount_cents;monthlyMap.set(k,current)});
